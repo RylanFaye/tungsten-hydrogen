@@ -25,6 +25,31 @@ Assumptions: 2,000 vacancies per million atoms at every temperature, 1.43 eV to 
 
 Limits: the pore wall energy is 1.40 eV (published calculations give 1.35 to 1.51 eV below full coverage, and nanoporous still holds more across that range). Fuel only enters from the front, so gas moving through open pores is not included. The KMC vacancies come from an ion-beam damage rate, much faster than a reactor, and the 600 to 700 K nanoporous counts are probably too high.
 
+## 4. How thick do the strands need to be?
+`strand_size.py` repeats the comparison for strands from 10 to 1000 nm.
+
+![Strand thickness](strand_size.png)
+
+Thicker strands have fewer wall spots, but a full nanoporous wall only matches bulk at roughly 80 to 100 nm (750 K), 220 to 400 nm (850 K) and 650 nm or more (1000 K). At 50 nm it still holds about 3 times more than bulk at 850 K.
+
+## 5. A thin nanoporous skin on solid tungsten
+`sponge_skin.py` puts a nanoporous layer (50 nm strands) on solid tungsten, 1 cm total.
+
+![Nanoporous skin](sponge_skin.png)
+
+| Skin | 850 K | 1000 K |
+|---|---|---|
+| none | 1.2 g | 0.025 g |
+| 0.1 mm | 1.3 g | 0.03 g |
+| 1 mm | 1.9 to 2.4 g | 0.08 to 0.09 g |
+| 10 mm (all sponge) | 3.7 to 12 g | 0.3 to 0.7 g |
+
+The low number has fuel entering only through the front. The high number assumes gas also fills the pores as full as the front surface. A skin of 0.1 to 1 mm at 850 K or hotter adds little tritium.
+
+Why use a skin: it could let plasma helium escape before it forms bubbles. Experiments on nanochannel tungsten films found fuzz less than half as thick as on bulk (https://www.osti.gov/biblio/1440458). This is not simulated here yet. A skin does not protect the solid metal from neutrons, which damage the whole wall.
+
+Limits: vacancy counts for 50 nm strands are assumed equal to bulk, the whole wall is one temperature, and wear, heat flow and strand thickening are not included.
+
 ## Related projects
 - [tungsten-radiation-damage](https://github.com/RylanFaye/tungsten-radiation-damage): vacancies in bulk and nanoporous tungsten
 - [tokamak-neutron-damage](https://github.com/RylanFaye/tokamak-neutron-damage): neutron damage in a SPARC-size tokamak
