@@ -1,0 +1,7 @@
+damaged,temp_K,tritium_g_1yr,vacancies_filled_pct,half_depth_mm
+False,600,0.6283,,5.05
+False,800,0.008303,,5
+False,1000,0.001168,,5
+True,600,29.62,99.02,1.54
+True,800,7.028,9.122,3.46
+True,1000,0.1585,0.1582,5
