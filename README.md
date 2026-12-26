@@ -46,9 +46,25 @@ Thicker strands have fewer wall spots, but a full nanoporous wall only matches b
 
 The low number has fuel entering only through the front. The high number assumes gas also fills the pores as full as the front surface. A skin of 0.1 to 1 mm at 850 K or hotter adds little tritium.
 
-Why use a skin: it could let plasma helium escape before it forms bubbles. Experiments on nanochannel tungsten films found fuzz less than half as thick as on bulk (https://www.osti.gov/biblio/1440458). This is not simulated here yet. A skin does not protect the solid metal from neutrons, which damage the whole wall.
+Why use a skin: it could let plasma helium escape before it forms bubbles. Experiments on nanochannel tungsten films found fuzz less than half as thick as on bulk (https://www.osti.gov/biblio/1440458). Section 6 is a first test of this. A skin does not protect the solid metal from neutrons, which damage the whole wall.
 
 Limits: vacancy counts for 50 nm strands are assumed equal to bulk, the whole wall is one temperature, and wear, heat flow and strand thickening are not included.
+
+## 6. Does plasma helium get out?
+`helium_escape.py` drops helium atoms just under a surface and counts how many escape before a vacancy catches them. In SRIM, 100 eV helium stops 1.7 nm deep on average (`data/He_100eV_Ed90`).
+
+![Helium escape](helium_escape.png)
+
+| Helium that escapes | Solid wall | 10 nm strands |
+|---|---|---|
+| 850 K, vacancies move alone | 40% | 99% |
+| 850 K, vacancies form clusters | 33% | 5% |
+| 1000 K, vacancies move alone | 60% | 100% |
+| 1000 K, vacancies form clusters | 42% | 82% |
+
+Thin strands let more helium out only when they are hot enough to clear their vacancies. Below about 730 K (vacancies move alone) or 935 K (vacancies form clusters) they do worse than solid tungsten.
+
+Limits: it follows one helium atom at a time, so it leaves out helium atoms sticking to each other and forming bubbles. The 50 nm strands are shown as a range because their vacancy count has not been simulated yet.
 
 ## Related projects
 - [tungsten-radiation-damage](https://github.com/RylanFaye/tungsten-radiation-damage): vacancies in bulk and nanoporous tungsten

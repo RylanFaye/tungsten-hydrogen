@@ -1,0 +1,17 @@
+kmc_case,temp_K,solid_pct,nano10_pct,nano50_low_pct,nano50_high_pct
+vacancies move alone,600,34.25,2.475,2.025,36.15
+vacancies move alone,700,35.425,11.2,9.325,37.95
+vacancies move alone,750,35.225,49.4,39.225,40.975
+vacancies move alone,800,39.075,89.625,44.9,74.025
+vacancies move alone,850,40.3,99.45,43.375,97.35
+vacancies move alone,900,45.475,100.0,49.1,100.0
+vacancies move alone,950,50.775,100.0,53.25,100.0
+vacancies move alone,1000,59.6,100.0,60.525,100.0
+vacancies form clusters,600,30.475,1.925,1.65,35.1
+vacancies form clusters,700,33.925,2.9,2.675,36.375
+vacancies form clusters,750,34.95,3.875,3.5,38.825
+vacancies form clusters,800,33.875,2.925,2.6,36.95
+vacancies form clusters,850,32.575,4.775,4.15,36.625
+vacancies form clusters,900,28.8,11.575,8.45,34.125
+vacancies form clusters,950,31.45,38.075,31.125,34.45
+vacancies form clusters,1000,42.3,81.6,46.1,67.65
