@@ -1,0 +1,17 @@
+kmc_case,temp_K,bulk,"nanoporous, vacancies only",nanoporous + pore walls
+vacancies move alone,600,23.48,30.93,77.6
+vacancies move alone,700,16.11,14.77,48.78
+vacancies move alone,750,9.303,3.893,26.93
+vacancies move alone,800,3.733,0.2815,14.4
+vacancies move alone,850,1.188,0.00593,8.04
+vacancies move alone,900,0.3319,0.001055,4.746
+vacancies move alone,950,0.09611,0.0006855,2.837
+vacancies move alone,1000,0.02477,0.000479,1.518
+vacancies form clusters,600,23.85,30.89,77.58
+vacancies form clusters,700,16.68,22.03,51.44
+vacancies form clusters,750,9.93,12.56,29.46
+vacancies form clusters,800,5.041,7.144,16.06
+vacancies form clusters,850,1.846,3.468,8.774
+vacancies form clusters,900,0.6814,1.082,5.009
+vacancies form clusters,950,0.2364,0.121,2.893
+vacancies form clusters,1000,0.05796,0.007574,1.524
