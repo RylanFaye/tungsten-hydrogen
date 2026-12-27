@@ -2,7 +2,7 @@
 
 How much fusion fuel gets stuck in a damaged tungsten wall? Built with FESTIM. Work in progress.
 
-**Read section 7 first:** it changes the hot-wall results in sections 2 to 6.
+**Read sections 7 and 8 first:** they change the results in sections 2 to 6.
 
 ## 1. Check against a real experiment
 `tungsten_tds.py` repeats the FESTIM validation case for Ogorodnikova et al. (2003). Total deuterium released is within 5% of the lab data. The trap values were fitted to this experiment, so this checks the setup and is not a prediction.
@@ -84,6 +84,26 @@ With the same assumptions for both, the strands hold about 4 to 12 times less th
 A 0.1 mm skin barely helps (16 g instead of 18 g at 1000 K), because neutrons still make voids in the solid metal behind it.
 
 Limits: if fuel gas also fills the pores and the pore walls are at the sticky end of published values (1.51 eV), the strands can hold more than solid tungsten. Voids are present from day one, at the size measured near 0.9 dpa.
+
+## 8. The most realistic wall so far
+Everything above treats the wall as one temperature. In a real wall the plasma side is hot and the back is colder, and the open pores hold fuel gas. `realistic_wall.py` adds both, with voids, for a 1 cm wall with its plasma side at 900 K.
+
+![Realistic wall](realistic_wall.png)
+
+| Strand layer on solid tungsten | Fuel moving through the metal | Fuel gas in the open pores | Coldest strand |
+|---|---|---|---|
+| None (all solid) | 15 to 22 g | no open pores | no strands |
+| 0.1 mm | 14 to 20 g | under 1 g | 898 K |
+| 1 mm | 7 to 8 g | 0.5 to 9 g | 883 K |
+| 2 mm | 5 to 6 g | 1 to 20 g | 866 K |
+| 3 mm | 4 to 5 g | 2 to 34 g | 850 K |
+| 10 mm (all strands) | 4 to 5 g | 14 to 250 g | 732 K |
+
+The two fuel columns are two separate estimates, not parts of one total. About 1 mm of strands stays below solid tungsten in both. Thicker layers get too cold at the back, and cold pore walls hold on to far more gas. This replaces the all-strand wall in section 7.
+
+Inputs: 0.44 MW/m2 hits the wall (one fifth of 140 MW of fusion power over 63 m2). Solid tungsten conducts 120 W/m/K and the strands about 26 W/m/K. Gas pressure is 0.01 to 0.1 Pa, estimated for the main wall from Alcator C-Mod: pressures up to 30 to 60 mTorr in the [divertor](https://core.ac.uk/download/78060594.pdf) and about 0.008 times that at the [main wall](https://www.ipfn.tecnico.ulisboa.pt/cfn/EPS2001/fin/pdf/P4.086.pdf).
+
+Limits: near the divertor, where gas pressure is above about 1 Pa, even 1 mm can hold more than solid tungsten. Heating by neutrons inside the metal is left out and would make the temperature drop larger. Void amounts are set for 900 K at every depth. Wear, cracking and helium bubbles from neutron reactions are not included. No nanoporous wall has been tested this way yet.
 
 ## Related projects
 - [tungsten-radiation-damage](https://github.com/RylanFaye/tungsten-radiation-damage): vacancies in bulk and nanoporous tungsten
