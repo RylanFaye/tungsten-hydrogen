@@ -1,0 +1,7 @@
+wall,900_K,1000_K,1100_K,1200_K
+"solid, no voids",0.002574,0.001168,0.0006662,0.0004358
+solid with voids (low),14.67,5.409,1.001,0.2079
+solid with voids (high),22.41,18.47,9.84,3.211
+20 nm strands (low),3.626,0.9384,0.2061,0.05845
+20 nm strands (high),5.005,3.319,1.289,0.2696
+0.1 mm skin on solid (high),19.95,16.49,9.134,3.097

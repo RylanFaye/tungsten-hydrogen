@@ -2,6 +2,8 @@
 
 How much fusion fuel gets stuck in a damaged tungsten wall? Built with FESTIM. Work in progress.
 
+**Read section 7 first:** it changes the hot-wall results in sections 2 to 6.
+
 ## 1. Check against a real experiment
 `tungsten_tds.py` repeats the FESTIM validation case for Ogorodnikova et al. (2003). Total deuterium released is within 5% of the lab data. The trap values were fitted to this experiment, so this checks the setup and is not a prediction.
 
@@ -65,6 +67,23 @@ Limits: vacancy counts for 50 nm strands are assumed equal to bulk, the whole wa
 Thin strands let more helium out only when they are hot enough to clear their vacancies. Below about 730 K (vacancies move alone) or 935 K (vacancies form clusters) they do worse than solid tungsten.
 
 Limits: it follows one helium atom at a time, so it leaves out helium atoms sticking to each other and forming bubbles. The 50 nm strands are shown as a range because their vacancy count has not been simulated yet.
+
+## 7. Voids change the answer
+Sections 2 to 6 treat hot solid tungsten as nearly free of traps. Real neutron-irradiated tungsten fills with voids when it is hot, and [void_growth.py](https://github.com/RylanFaye/tungsten-radiation-damage) suggests thin strands mostly avoid them. `voids_tritium.py` adds voids to both.
+
+![Tritium with voids](voids_tritium.png)
+
+| Tritium after 1 year | 900 K | 1000 K | 1100 K | 1200 K |
+|---|---|---|---|---|
+| Solid, no voids | 0.003 g | 0.001 g | 0.001 g | under 0.001 g |
+| Solid with voids | 15 to 22 g | 5 to 18 g | 1 to 10 g | 0.2 to 3 g |
+| Wall made of 20 nm strands | 4 to 5 g | 0.9 to 3 g | 0.2 to 1.3 g | 0.06 to 0.3 g |
+
+With the same assumptions for both, the strands hold about 4 to 12 times less than solid tungsten with voids. A void is sealed, so hydrogen has to climb back into the metal to leave (1.80 to 2.09 eV). An open pore lets it pair up and drift out (1.40 eV).
+
+A 0.1 mm skin barely helps (16 g instead of 18 g at 1000 K), because neutrons still make voids in the solid metal behind it.
+
+Limits: if fuel gas also fills the pores and the pore walls are at the sticky end of published values (1.51 eV), the strands can hold more than solid tungsten. Voids are present from day one, at the size measured near 0.9 dpa.
 
 ## Related projects
 - [tungsten-radiation-damage](https://github.com/RylanFaye/tungsten-radiation-damage): vacancies in bulk and nanoporous tungsten
