@@ -35,7 +35,7 @@ def void_trap(percent, ev):                            # turns "% of the metal t
     return (4 * np.pi * radius**2 * VOIDS * WALL_SPOTS / W_ATOMS, ev)  # wall area of all the voids
 
 SOLID_LOW, SOLID_HIGH = void_trap(0.44, SEALED_LOW), void_trap(0.44, SEALED_HIGH)  # solid tungsten, measured
-STRAND_LOW, STRAND_HIGH = void_trap(0.006, SEALED_LOW), void_trap(0.028, SEALED_HIGH)  # 20 nm strands, from void_growth.py
+STRAND_LOW, STRAND_HIGH = void_trap(0.006, SEALED_LOW), void_trap(0.0084, SEALED_HIGH)  # 20 nm strands, from void_growth.py
 PORES = (0.035, OPEN_EV)                             # open pore walls of 20 nm strands: 35,000 spots per million atoms
 print(f"Sticky spots per million atoms: voids in solid {1e6 * SOLID_LOW[0]:,.0f}, "
       f"voids in 20 nm strands {1e6 * STRAND_LOW[0]:,.0f} to {1e6 * STRAND_HIGH[0]:,.0f}, open pores {1e6 * PORES[0]:,.0f}")

@@ -26,7 +26,7 @@ DAY, YEAR, KB, SLOW = 86400, 365 * 86400, 8.617e-5, 1e-3        # time, energy p
 FALL_IN = 4.1e-7 / (1.1e-10**2 * 6 * W_ATOMS)        # how fast hydrogen falls into a trap
 NATURAL = [(1.3e-3, 0.87), (4.0e-4, 1.00)]           # traps already in tungsten
 SEALED = {"low": 1.80, "high": 2.09}                 # energy to leave a sealed void in eV (low = experiments, high = atom models)
-VOID_SPOTS = {"low": 67e-6, "high": 187e-6}          # void spots in 20 nm strands (share of atoms, from voids_tritium.py)
+VOID_SPOTS = {"low": 67e-6, "high": 84e-6}          # void spots in 20 nm strands (share of atoms, from voids_tritium.py)
 SOLID_SPOTS = 1172e-6                                # void spots in solid tungsten
 PORES = (0.035, 1.40)                                # open pore walls of 20 nm strands
 Rule = getattr(F, "ArrheniusReaction", None) or F.Reaction  # newer FESTIM versions renamed this

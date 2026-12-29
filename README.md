@@ -4,6 +4,8 @@ How much fusion fuel gets stuck in a damaged tungsten wall? Built with FESTIM. W
 
 **Read sections 7 and 8 first:** they change the results in sections 2 to 6.
 
+**Changed on December 29, 2026:** sections 7 and 8 use new void amounts for the strands. The tungsten study switched to a better force model and fixed a mistake in how hits were placed, so the high end for strands came down. Solid tungsten didn't change. Sections 3 and 6 still use the old vacancy counts (see the notes there).
+
 ## 1. Check against a real experiment
 `tungsten_tds.py` repeats the FESTIM validation case for Ogorodnikova et al. (2003). Total deuterium released is within 5% of the lab data. The trap values were fitted to this experiment, so this checks the setup and is not a prediction.
 
@@ -24,6 +26,8 @@ Assumptions: 2,000 vacancies per million atoms at every temperature, 1.43 eV to 
 - Counting vacancies only, nanoporous holds less tritium than bulk above about 700 K (vacancies move alone) or 920 K (vacancies form clusters).
 - Counting hydrogen stuck to the pore walls, nanoporous holds more at every temperature: 8.0 g vs 1.2 g at 850 K.
 - The pore walls are only about 2% full at 850 K, but there are about 70,000 wall spots per million atoms and only 820 vacancies per million in bulk.
+
+**These vacancy counts are out of date.** They come from the first version of the KMC. The [newer version](https://github.com/RylanFaye/tungsten-radiation-damage) says strands get cleaner than bulk at about 700 K (vacancies move alone) or 830 K (vacancies form clusters). The main point here doesn't depend on them: at 850 K or hotter, more of the tritium in the strands sits on the pore walls than in vacancies.
 
 Limits: the pore wall energy is 1.40 eV (published calculations give 1.35 to 1.51 eV below full coverage, and nanoporous still holds more across that range). Fuel only enters from the front, so gas moving through open pores is not included. The KMC vacancies come from an ion-beam damage rate, much faster than a reactor, and the 600 to 700 K nanoporous counts are probably too high.
 
@@ -66,6 +70,8 @@ Limits: vacancy counts for 50 nm strands are assumed equal to bulk, the whole wa
 
 Thin strands let more helium out only when they are hot enough to clear their vacancies. Below about 730 K (vacancies move alone) or 935 K (vacancies form clusters) they do worse than solid tungsten.
 
+**These also use the old vacancy counts.** Fewer vacancies in hot strands would let more helium out, so the clusters rows for 10 nm strands are probably too low. I haven't rerun this one yet.
+
 Limits: it follows one helium atom at a time, so it leaves out helium atoms sticking to each other and forming bubbles. The 50 nm strands are shown as a range because their vacancy count has not been simulated yet.
 
 ## 7. Voids change the answer
@@ -77,9 +83,9 @@ Sections 2 to 6 treat hot solid tungsten as nearly free of traps. Real neutron-i
 |---|---|---|---|---|
 | Solid, no voids | 0.003 g | 0.001 g | 0.001 g | under 0.001 g |
 | Solid with voids | 15 to 22 g | 5 to 18 g | 1 to 10 g | 0.2 to 3 g |
-| Wall made of 20 nm strands | 4 to 5 g | 0.9 to 3 g | 0.2 to 1.3 g | 0.06 to 0.3 g |
+| Wall made of 20 nm strands | 3.6 to 4.2 g | 0.9 to 2.3 g | 0.2 to 0.7 g | 0.06 to 0.15 g |
 
-With the same assumptions for both, the strands hold about 4 to 12 times less than solid tungsten with voids. A void is sealed, so hydrogen has to climb back into the metal to leave (1.80 to 2.09 eV). An open pore lets it pair up and drift out (1.40 eV).
+With the same assumptions for both, the strands hold about 4 to 21 times less than solid tungsten with voids. A void is sealed, so hydrogen has to climb back into the metal to leave (1.80 to 2.09 eV). An open pore lets it pair up and drift out (1.40 eV).
 
 A 0.1 mm skin barely helps (16 g instead of 18 g at 1000 K), because neutrons still make voids in the solid metal behind it.
 
@@ -94,10 +100,10 @@ Everything above treats the wall as one temperature. In a real wall the plasma s
 |---|---|---|---|
 | None (all solid) | 15 to 22 g | no open pores | no strands |
 | 0.1 mm | 14 to 20 g | under 1 g | 898 K |
-| 1 mm | 7 to 8 g | 0.5 to 9 g | 883 K |
-| 2 mm | 5 to 6 g | 1 to 20 g | 866 K |
-| 3 mm | 4 to 5 g | 2 to 34 g | 850 K |
-| 10 mm (all strands) | 4 to 5 g | 14 to 250 g | 732 K |
+| 1 mm | 6.9 to 8.2 g | 0.5 to 9 g | 883 K |
+| 2 mm | about 5 g | 1 to 20 g | 866 K |
+| 3 mm | about 4 g | 2 to 34 g | 850 K |
+| 10 mm (all strands) | about 4 g | 14 to 250 g | 732 K |
 
 The two fuel columns are two separate estimates, not parts of one total. About 1 mm of strands stays below solid tungsten in both. Thicker layers get too cold at the back, and cold pore walls hold on to far more gas. This replaces the all-strand wall in section 7.
 
