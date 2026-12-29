@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Tritium trapping in neutron-damaged solid and nanoporous tungsten walls: FESTIM simulations"
+authors:
+  - family-names: Faye
+    given-names: Rylan
+    affiliation: "University of Tennessee, Knoxville"
+version: 1.0.0
+date-released: 2026-12-30
+license: MIT
+repository-code: "https://github.com/RylanFaye/tungsten-hydrogen"
+keywords:
+  - tungsten
+  - nanoporous metals
+  - tritium
+  - hydrogen trapping
+  - fusion materials
+  - FESTIM
+abstract: >-
+  FESTIM simulations of how much tritium gets stuck in a neutron-damaged
+  tungsten wall after one year, for solid tungsten and for a layer of 20 nm
+  nanoporous strands on solid tungsten. In a 1 cm wall with its plasma side at
+  900 K, solid tungsten holds about 15 to 22 g. A 1 mm nanoporous layer lowers
+  the middle estimate to about 9 g, with a range of 7 to 18 g that depends
+  mostly on gas pressure and on how strongly hydrogen sticks to the pore walls.
+  Where gas pressure is above about 1 Pa, such as near the divertor, the layer
+  can hold more than solid tungsten. The setup is checked against published
+  deuterium release data for tungsten. These are model results and have not been
+  tested against an experiment on nanoporous tungsten.
