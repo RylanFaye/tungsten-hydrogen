@@ -96,16 +96,18 @@ Everything above treats the wall as one temperature. In a real wall the plasma s
 
 ![Realistic wall](realistic_wall.png)
 
-| Strand layer on solid tungsten | Fuel moving through the metal | Fuel gas in the open pores | Coldest strand |
-|---|---|---|---|
-| None (all solid) | 15 to 22 g | no open pores | no strands |
-| 0.1 mm | 14 to 20 g | under 1 g | 898 K |
-| 1 mm | 6.9 to 8.2 g | 0.5 to 9 g | 883 K |
-| 2 mm | about 5 g | 1 to 20 g | 866 K |
-| 3 mm | about 4 g | 2 to 34 g | 850 K |
-| 10 mm (all strands) | about 4 g | 14 to 250 g | 732 K |
+| Strand layer on solid tungsten | Fuel moving through the metal | Fuel gas in the open pores | Both together, middle guess | Both together, full range | Coldest strand |
+|---|---|---|---|---|---|
+| None (all solid) | 15 to 22 g | no open pores | 19 g | 15 to 22 g | no strands |
+| 0.1 mm | 14 to 20 g | under 1 g | 17 g | 14 to 21 g | 898 K |
+| 1 mm | 6.9 to 8.2 g | 0.5 to 9 g | **9 g** | **7 to 18 g** | 883 K |
+| 2 mm | about 5 g | 1 to 20 g | 8 g | 6 to 26 g | 866 K |
+| 3 mm | about 4 g | 2 to 34 g | 9 g | 6 to 38 g | 850 K |
+| 10 mm (all strands) | about 4 g | 14 to 250 g | 43 g | 18 to 250 g | 732 K |
 
-The two fuel columns are two separate estimates, not parts of one total. About 1 mm of strands stays below solid tungsten in both. Thicker layers get too cold at the back, and cold pore walls hold on to far more gas. This replaces the all-strand wall in section 7.
+With 1 mm of strands, the middle guess is about half of what solid tungsten holds. In the worst case it is close to a tie. Thicker layers get too cold at the back, and cold pore walls hold on to far more gas. This replaces the all-strand wall in section 7.
+
+**Changed on December 29, 2026:** an earlier version kept the two kinds of stuck fuel apart and said 1 mm beats solid tungsten in both. That left out the solid metal behind the strands in the gas estimate, which holds 6 to 7 g by itself. Adding them counts the pore walls twice, so the 1 mm total is up to about 0.8 g too high.
 
 Inputs: 0.44 MW/m2 hits the wall (one fifth of 140 MW of fusion power over 63 m2). Solid tungsten conducts 120 W/m/K and the strands about 26 W/m/K. Gas pressure is 0.01 to 0.1 Pa, estimated for the main wall from Alcator C-Mod: pressures up to 30 to 60 mTorr in the [divertor](https://core.ac.uk/download/78060594.pdf) and about 0.008 times that at the [main wall](https://www.ipfn.tecnico.ulisboa.pt/cfn/EPS2001/fin/pdf/P4.086.pdf).
 

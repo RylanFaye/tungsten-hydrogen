@@ -98,16 +98,17 @@ def gas_in_pores(sponge_mm, case):                   # tritium stuck to pore wal
 SPONGE = [0, 0.1, 1, 2, 3, 5, 10]                    # sponge thickness in mm (0 = all solid, 10 = all sponge)
 rows = []                                            # results go here
 print(f"\nTritium after 1 year in a 1 cm wall, plasma side at {FRONT} K")
-print(f"{'Sponge layer':<14}{'Through the metal':>20}{'Gas in the pores':>20}{'Coldest strand':>17}")
+print(f"{'Sponge layer':<14}{'Through the metal':>20}{'Gas in the pores':>20}{'Both together':>20}{'Coldest strand':>17}")
 for mm in SPONGE:
     low, edge_t, back_t = run_wall(mm, "low")        # low guess for voids
     high, _, _ = run_wall(mm, "high")                # high guess for voids
     gas = [gas_in_pores(mm, c) for c in GAS_CASES] if mm else [0, 0, 0]  # low, middle, high
-    rows.append([mm, *[f"{v:.3f}" for v in (low, high, *gas)], f"{edge_t:.0f}", f"{back_t:.0f}"])  # save the row
-    print(f"{f'{mm} mm':<14}{f'{low:.1f} to {high:.1f} g':>20}{f'{gas[0]:.1f} to {gas[2]:.1f} g' if mm else '-':>20}"
+    both = [low + gas[0], (low + high) / 2 + gas[1], high + gas[2]]  # low, middle, high. Counts the pore walls twice, so it is a bit too high (under 1 g for 1 mm)
+    rows.append([mm, *[f"{v:.3f}" for v in (low, high, *gas, *both)], f"{edge_t:.0f}", f"{back_t:.0f}"])  # save the row
+    print(f"{f'{mm} mm':<14}{f'{low:.1f} to {high:.1f} g':>20}{f'{gas[0]:.1f} to {gas[2]:.1f} g' if mm else '-':>20}{f'{both[0]:.1f} to {both[2]:.1f} g':>20}"
           f"{f'{edge_t:.0f} K' if mm else '-':>17}", flush=True)
 with open("realistic_wall.csv", "w", newline="") as f:  # save the table
-    csv.writer(f).writerows([["sponge_mm", "metal_low_g", "metal_high_g", "gas_low_g", "gas_middle_g", "gas_high_g", "coldest_strand_K", "back_K"]] + rows)
+    csv.writer(f).writerows([["sponge_mm", "metal_low_g", "metal_high_g", "gas_low_g", "gas_middle_g", "gas_high_g", "both_low_g", "both_middle_g", "both_high_g", "coldest_strand_K", "back_K"]] + rows)
 
 # ---------- plot ----------
 plt.rcParams.update({"font.size": 12, "axes.titlesize": 13, "axes.titlelocation": "left"})  # readable text
@@ -123,16 +124,17 @@ left.set_xlabel("Depth from the plasma side (mm)"); left.set_ylabel("Temperature
 left.set_title("Strands carry heat badly, so the back gets cold")
 solid = [float(v) for v in rows[0][1:3]]             # tritium in the all-solid wall
 right.axhspan(*solid, color="#257de0", alpha=0.25, lw=0)  # blue band for solid tungsten
-right.text(-0.32, solid[1] * 1.15, "all solid tungsten", color="#1c5fae")
-for shift, a, b, color, mark, name in ((-0.13, 1, 2, "#00806a", "o", "fuel moving through the metal"), (0.13, 3, 5, "#c94f12", "s", "fuel gas in the open pores")):
-    for i, r in enumerate(rows[1:]):                 # every strand layer
-        right.plot([i + shift] * 2, [float(r[a]), float(r[b])], color=color, lw=4, marker=mark, ms=7, label=name if i == 0 else None)
-right.set_yscale("log"); right.set_ylim(0.03, 500)   # each step up is 10 times more
-right.set_yticks([0.1, 1, 10, 100], ["0.1", "1", "10", "100"]); right.minorticks_off()
+right.text(-0.2, solid[1] * 1.12, "all solid tungsten", color="#1c5fae")
+for i, r in enumerate(rows[1:]):                     # every strand layer
+    lo, mid, hi = (float(v) for v in r[6:9])         # fuel in the metal plus gas in the pores
+    right.plot([i, i], [lo, hi], color="#00806a", lw=6, solid_capstyle="butt", alpha=0.45, label="low to high guess" if i == 0 else None)
+    right.plot(i, mid, "o", color="#00806a", ms=9, label="middle guess" if i == 0 else None)
+right.set_yscale("log"); right.set_ylim(4, 500)      # each step up is 10 times more
+right.set_yticks([5, 10, 20, 50, 100, 200], ["5", "10", "20", "50", "100", "200"]); right.minorticks_off()
 right.set_xticks(range(len(SPONGE) - 1), [str(m) for m in SPONGE[1:]])
-right.set_xlabel("Thickness of the strand layer (mm), 1 cm wall"); right.set_ylabel("Tritium after 1 year (g), low to high")
-right.set_title("About 1 mm of strands holds less than solid")
-right.legend(frameon=False, loc="lower right")
+right.set_xlabel("Thickness of the strand layer (mm), 1 cm wall"); right.set_ylabel("Tritium after 1 year (g)")
+right.set_title("1 to 3 mm: about half, if there isn't too much gas")
+right.legend(frameon=False, loc="upper left")
 for ax in (left, right):                             # clean look
     ax.spines[["top", "right"]].set_visible(False); ax.grid(axis="y", color="#e1e0d9", lw=0.8); ax.set_axisbelow(True)
 fig.tight_layout(); fig.savefig("realistic_wall.png", dpi=150)
